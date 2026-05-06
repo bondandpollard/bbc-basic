@@ -1,0 +1,14 @@
+   10 REM"
+   20 REM" ‡ (C)1984 by PETER JOHNSON
+   30 REM"‡ another„PAJSOFT‡production
+   40 REM"
+   45 
+   95 ENVELOPE1,3,0,0,0,0,0,0,126,-15,0,-5,126,100
+   96 ENVELOPE2,4,-1,-2,-3,2,2,2,126,0,-30,-30,100,100
+   97 ENVELOPE3,2,-5,4,1,1,1,1,126,0,0,-50,126,126
+  100 *TV 255
+  110 HIMEM=&5800:FORI%=0TO321:VDUI%?TOP:NEXT
+  112 COLOUR2:PRINT''''"       KEYS:":COLOUR3:PRINT'"  'Z' Left          'X' Right         '*' Accelerate    '?' Decelerate"
+  113 VDU26:COLOUR1:PRINTTAB(2,30)"by PETER JOHNSON":COLOUR3:VDU28,2,28,17,24
+  115 PAGE=&2300
+  120 CHAIN"OVER2"

@@ -1,5 +1,6 @@
    10 REM TIMER
    20 REM (c) I. BOND 14/2/87
+   25 REM 06/05/2026  Ian BOND  Add instructions and Tick Tock
    30 MODE 6
    40 ON ERROR RUN
    50 *KEY 10"OLD"|MRUN|M"
