@@ -1,0 +1,230 @@
+   10 REM GOMOKU
+   20 REM Electron Introductory Cassette
+   30 REM Authors J.C. and L.H.
+   40 
+   50 ONERRORRUN
+   60 IFM%=1234THEN70ELSEIFM%=5678THEN80ELSEMODE5:VDU19,3,4;0;:COLOUR2:PRINTTAB(0,5)"Does your cassette"''"recorder have motor"''"control (Y/N)?";:IF(GETAND&DF)=ASC"Y"THENM%=5678:GOTO80ELSEM%=1234
+   70 SOUND1,-15,121,60:MODE5:VDU19,3,4;0;:COLOUR1:PRINTTAB(8,9)"STOP";:COLOUR3:PRINTTAB(6,13)"the tape":COLOUR2:PRINTTAB(4,25)"Press SPACE"TAB(4,27)"to continue":REPEATUNTILGET=32:SOUND&11,0,0,0
+   80 ONERRORCLEAR:GOTO90
+   90 DIM MAP 255,BLOCK 8
+  100 osword=&FFF1
+  110 PROCINITDBL
+  120 MODE4:PROCOFF:PROCDBL("Gomoku",12):N%=INKEY500
+  130 
+  140 ONERRORGOTO2220
+  150 CX%=1:CY%=1:SIZ%=40
+  160 @%=3:HW%=0:CW%=0:BOARDC%=7:MYC%=7:ITSC%=7
+  170 PROCBLOB:MODE6:PROCINFO:MODE5:PROCBOARD(40,150):PROCPALETTE
+  180 DIM M%(19,19),T%27*27,S%81,COORDS%12
+  190 FORI%=1TO81:S%?I%=0:NEXT
+  200 PROCOFF
+  210 IFHW%>0ORCW%>0:CLS:PRINT"Change the"'"colours (Y/N)?":A=GET:IF A=89:PROCPALETTE
+  220 CLS:PRINT"Shall I start (Y/N)?":A=GET:CLS
+  230 S%?20=1:S%?10=40:S%?12=30:S%?13=47:S%?27=15:S%?28=20
+  240 S%?29=10:S%?30=40:S%?31=50:S%?32=30:S%?24=1:S%?36=39
+  250 S%?37=65:S%?38=40:S%?39=70:S%?40=100:S%?41=60:S%?42=30
+  260 S%?43=30:S%?44=30:S%?62=41:S%?72=31:S%?73=11:S%?74=41
+  270 S%?78=51:S%?80=90:S%?26=21:S%?79=40:S%?60=21:S%?61=11
+  280 S%?54=1
+  290 FORI%=1TO27
+  300   IFI%<=19 FORJ%=1TO19:M%(I%,J%)=0:NEXT
+  310   FORJ%=1TO27*27 STEP 27:T%?(I%+J%)=0:NEXT
+  320 NEXT
+  330 C%=-1:W%=19-RND(10):N%=14:O%=14:X%=19-RND(10)
+  340 IFA=89THEN510
+  350 PROCIN:Z%=CX%:Y%=CY%
+  360 Y%=Y%+4:Z%=Z%+4:IFY%<5ORZ%<5ORY%>23ORZ%>23THEN350
+  370 IFT%?(Y%*27+Z%)>0THEN350
+  380 PROCDO(Z%-4,Y%-4,225,2)
+  390 T%?(Y%*27+Z%)=2:I%=Y%:J%=Z%
+  400 PRINTCHR$30;"  Thinking...":GOSUB660
+  410 IFC%<>-1THEN590
+  420 I%=W%:J%=X%
+  430 GOSUB660
+  440 Q%=-1
+  450 FORI%=5TO23
+  460   FORJ%=5TO23::IFT%?(I%*27+J%)>0THEN490
+  470     A%=M%(I%-4,J%-4):IFA%<Q% THEN490
+  480     W%=I%:X%=J%:Q%=A%
+  490   NEXT,
+  500   CLS
+  510   FORI%=1TO3
+  520     PROCDO(X%-4,W%-4,225,0)
+  530     T=TIME:REPEATUNTIL TIME>T+30
+  540     PROCDO(X%-4,W%-4,225,1)
+  550     T=TIME:REPEATUNTIL TIME>T+30
+  560   NEXT
+  570   T%?(W%*27+X%)=1:IFM%(W%-4,X%-4)<100THEN350
+  580   PROCFINDWIN(X%-4,W%-4,1):CLS:PRINT"I win":CW%=CW%+1
+  590   IFC%=0:PROCFINDWIN(Z%-4,Y%-4,2):CLS:PRINT"You win":HW%=HW%+1
+  600   PRINT"Another game (Y/N) ?"
+  610   VDU28,14,24,19,2:PRINT'"Me  ";CW%''"You ";HW%
+  620   *FX15
+  630   *FX12
+  640   A=GET:IF A<>89 THEN 2220 ELSE FORI%=1TO27:FORJ%=1TO27:IF T%?(I%*27+J%)>0 THEN PROCDO(J%-4,I%-4,225,0)
+  650     NEXT,:CLS:VDU28,0,31,19,29:GOTO190
+  660     K%=1:L%=-1
+  670     IFI%<N% IFI%>5 N%=I%
+  680     IF I%>O% IF I%<23 O%=I%
+  690     U%=I%:V%=J%:D%=0
+  700     D%=D%+1:P%=81
+  710     IFU%>23ORV%>23ORU%<5ORV%<5THEN1000
+  720     E%=U%-4:G%=V%-4:A%=M%(E%,G%):Q%=T%?(27*(U%+K%)+V%+L%)
+  730     R%=27*T%?(27*(U%-K%)+V%-L%)+9*T%?(27*(U%-2*K%)+V%-2*L%)+3*T%?(27*(U%-3*K%)+V%-3*L%)+T%?(27*(U%-4*K%)+V%-4*L%)
+  740     B%=Q%*27+T%?(27*(U%+2*K%)+V%+2*L%)*9+T%?(27*(U%+3*K%)+V%+3*L%)*3
+  750     IFR%=80 IFT%?(27*U%+V%)=2 C%=0
+  760     IFT%?(27*U%+V%)<>0THEN980
+  770     IFR%<14 IFR%>11 IFQ%=1 P%=37
+  780     IFR%>71 IFB%>53 IFB%<63 P%=80
+  790     IFR%>71 IFB%>71 P%=80
+  800     IFR%>53 IFR%<63 IFQ%=2 P%=72
+  810     IFP%=72 IFR%=60 P%=31
+  820     IFQ%<>2THEN860
+  830     IFR%=78P%=80
+  840     IFR%=79P%=80
+  850     IFR%=41R%=81
+  860     IFR%<42 IFR%>35 IFQ%=1 P%=41
+  870     IFR%<33 IFR%>29 IFQ%=1 P%=41
+  880     IFR%>53 IFR%<63 IFB%>71 P%=80
+  890     IFR%>38 IFR%<42 IFQ%=1 R%=40
+  900     IFR%>35 IFR%<45 IFB%>35 IFB%<45 R%=40
+  910     IFR%>27 IFR%<54 IFB%>38 IFB%<42 R%=40
+  920     IFR%=79IFA%=51M%(E%,G%)=41
+  930     IFR%=0R%=81
+  940     IFS%?P%>S%?R%:R%=P%
+  950     IFS%?R%-S%?R% MOD10=1 IFA%-A% MOD10=1 IFS%?R%<41 R%=74
+  960     IFS%?R%-S%?R%MOD10=9 IFA%-A% MOD10=9 IFS%?R%<65 R%=37
+  970     IFS%?R%>M%(E%,G%) M%(E%,G%)=S%?R%
+  980     IFD%>4THEN1000
+  990     U%=U%+K%:V%=V%+L%:GOTO700
+ 1000     IFK%=0 IFL%=-1 RETURN
+ 1010     IFK%=-1 IFL%=-1 K%=0
+ 1020     IFK%=-1 IFL%=0 L%=-1
+ 1030     IFK%=-1 IFL%=1 L%=0
+ 1040     IFK%=0 IFL%=1 K%=-1
+ 1050     IFK%=1 IFL%=1 K%=0
+ 1060     IFK%=1 IFL%=0 L%=1
+ 1070     IFK%=1 IFL%=-1 L%=0
+ 1080     GOTO690
+ 1090     
+ 1100     DEFPROCBOARD(X%,Y%)
+ 1110     LOCAL T%
+ 1120     VDU19,7,0;0;
+ 1130     MOVEX%,Y%
+ 1140     T%=SIZ%*19
+ 1150     FORI%=0TO19
+ 1160       PLOT1,0,T%
+ 1170       PLOT0,SIZ%,-T%
+ 1180     NEXT
+ 1190     MOVEX%,Y%
+ 1200     FORI%=0TO19
+ 1210       PLOT1,T%,0
+ 1220       PLOT0,-T%,SIZ%
+ 1230     NEXT
+ 1240     VDU19,3,BOARDC%;0;
+ 1250     VDU29,X%-16;Y%;
+ 1260     ENDPROC
+ 1270     
+ 1280     DEFPROCBLOB
+ 1290     VDU23,224,0,0,&7E,&42,&42,&7E,0,0
+ 1300     VDU23,226,0,&08,&08,&08,&08,&08,&08,0
+ 1310     VDU23,227,0,0,&3C,&24,&24,&3C,0,0
+ 1320     VDU23,225,0,&18,&3C,&3C,&3C,&3C,&18,0
+ 1330     VDU23,228,0,0,0,&1C,0,0,0,0
+ 1340     ENDPROC
+ 1350     
+ 1360     DEFPROCDO(X%,Y%,CODE%,KOLOR%)
+ 1370     MOVE0,0:VDU5
+ 1380     MOVE(X%-1)*SIZ%+8,Y%*SIZ%-8
+ 1390     GCOL0,KOLOR%
+ 1400     VDU CODE%
+ 1410     VDU4
+ 1420     ENDPROC
+ 1430     
+ 1440     DEF PROCPALETTE
+ 1450     VDU28,0,31,19,29:VDU23;&200A;0;0;0;
+ 1460     CLS:*FX15
+ 1470     *FX12,0
+ 1480     PRINT"Please select"'"board colour";:BOARDC%=FNPAL(3,BOARDC%)
+ 1490     PRINTCHR$13"my colour   ";:PROCDO(19,-2,225,1):MYC%=FNPAL(1,MYC%)
+ 1500     PRINTCHR$13"your colour  ";:PROCDO(19,-2,225,2):ITSC%=FNPAL(2,ITSC%):CLS
+ 1510     ENDPROC
+ 1520     
+ 1530     DEFFNPAL(I%,J%)
+ 1540     *FX15
+ 1550     *FX12,0
+ 1560     REPEAT VDU19,I%,J%;0;:A%=GET:J%=J%+1:IF J%=8 THEN J%=1
+ 1570     UNTIL A%=13 :IF J%=1 THEN =7ELSE =J%-1
+ 1580     
+ 1590     DEFPROCIN
+ 1600     CLS:PRINT"   Your move"
+ 1610     *FX11,1
+ 1620     *FX12,1
+ 1630     STIN$="/:ZXzx":GOTO1740
+ 1640     *FX15
+ 1650     A$=GET$
+ 1660     IFA$=CHR$13 CLS:ENDPROC
+ 1670     I%=0:REPEATI%=I%+1:UNTIL A$=MID$(STIN$,I%,1)ORI%>7:IFI%>7 THEN 1640 ELSE IF I%>4 THEN I%=I%-2
+ 1680     IF I%<=2THEN J%=(I%-1)*2-1:PROCDO(0,CY%,228,0):PROCDO(20,CY%,228,0)
+ 1690     IFI%>2THENJ%=(I%-3)*2-1:PROCDO(CX%,0,225,0):PROCDO(CX%,20,225,0)
+ 1700     IF T%?(27*(CY%+4)+CX%+4)=0 THEN PROCDO(CX%,CY%,227,0)
+ 1710     IF I%<=2THEN CY%=CY%+J% ELSE CX%=CX%+J%
+ 1720     IFCY%=0 THEN CY%=19 ELSE IF CY%=20 CY%=1
+ 1730     IFCX%=0 THEN CX%=19 ELSE IF CX%=20 CX%=1
+ 1740     PROCDO(0,CY%,228,3):PROCDO(20,CY%,228,3):PROCDO(CX%,0,226,3):PROCDO(CX%,20,226,3)
+ 1750     IF T%?(27*(CY%+4)+CX%+4)=0 THEN PROCDO(CX%,CY%,227,2)
+ 1760     GOTO1640
+ 1770     
+ 1780     DEFPROCFINDWIN(X%,Y%,WHO%)
+ 1790     LOCAL P%,XS%,YS%,TG%
+ 1800     P%=0:XS%=X%:YS%=Y%
+ 1810     FOR I%=-1  TO 1
+ 1820       FOR J%=-1 TO 1
+ 1830         TG%=0
+ 1840         REPEAT
+ 1850           COORDS%?P%=X%:P%=P%+1
+ 1860           COORDS%?P%=Y%:P%=P%+1
+ 1870           X%=X%+I%
+ 1880           Y%=Y%+J%
+ 1890         UNTIL T%?(27*(Y%+4)+X%+4)<>WHO% OR P%=10
+ 1900         IFT%?(27*(Y%+4)+X%+4)<>WHO% AND TG%=0 AND P%<>10THEN X%=X%-5*I%:Y%=Y%-5*J%:TG%=1:GOTO1840
+ 1910         IF P%=10 THEN I%=1:J%=1 ELSE X%=XS%:Y%=YS%:P%=0
+ 1920       NEXT,
+ 1930       FORJ%=0TO3
+ 1940         FORI%=0TO9 STEP 2
+ 1950           PROCDO(COORDS%?I%,COORDS%?(I%+1),225,0):NEXT:TG%=TIME:REPEATUNTIL TIME=TG%+70
+ 1960         FORI%=0TO9 STEP 2:PROCDO(COORDS%?I%,COORDS%?(I%+1),225,WHO%):NEXT:TG%=TIME:REPEATUNTIL TIME=TG%+70:NEXT
+ 1970       ENDPROC
+ 1980       
+ 1990       DEF PROCINFO:PRINT'"GOMOKU is a board game where the winner"
+ 2000       PRINT"is the first to get 5 counters in a row"
+ 2010       PRINT"(horizontal, vertical or diagonal)."
+ 2020       PRINT'"To place a counter on the board, move"'"the cursor (";CHR$224;") to the desired square"'"and press RETURN."
+ 2030       PRINT'" CURSOR CONTROL KEYS :-"
+ 2040       PRINT'TAB(14)"Z - Left"
+ 2050       PRINT'TAB(14)"X - Right"
+ 2060       PRINT'TAB(14)": - Up"
+ 2070       PRINT'TAB(14)"/ - Down"
+ 2080       PRINT'"To choose the board and counter colours,press any key when you are prompted and"'"the selected colour will alter. When thedesired colour is displayed press RETURN"
+ 2090       PRINT"    Press the SPACE BAR to continue";
+ 2100       REPEATUNTILGET=32
+ 2110       ENDPROC
+ 2120       
+ 2130       DEF PROCOFF VDU23,1,0;0;0;0;:ENDPROC
+ 2140       
+ 2150       DEF PROCINITDBL $MAP=STRING$(255,CHR$0):MAP?255=0:CHARPTR=224:ENDPROC
+ 2160       
+ 2170       DEF PROCDBL(A$,y%)B$="":C$="":FORCH%=1TOLENA$:K%=FNCHAR(ASCMID$(A$,CH%,1)):B$=B$+CHR$K%:C$=C$+CHR$(K%+1):NEXT
+ 2180       K%=19-LENA$/2:DBL$=CHR$31+CHR$K%+CHR$y%+B$+CHR$31+CHR$K%+CHR$(y%+1)+C$:PRINTDBL$;:ENDPROC
+ 2190       
+ 2200       DEF FNCHAR(C%)IFMAP?C%THEN=MAP?C% ELSEIFCHARPTR>=256STOP ELSEMAP?C%=CHARPTR:?BLOCK=C%:A%=10:X%=BLOCK:Y%=BLOCK DIV256:CALLosword:FORJ%=0TO1:VDU23,CHARPTR+J%:FORI%=2TO9:VDUBLOCK?(J%*4+I%DIV2):NEXT,:CHARPTR=CHARPTR+2:=MAP?C%
+ 2210         
+ 2220         REM Error-trap
+ 2230         MODE6:PRINT TAB(7,11)"Do you want to go on to"'TAB(7)"the next program (Y/N)? ";
+ 2240         *FX 12
+ 2250         G%=GET:G%=G%AND&DF:IF G%<>78 AND G%<>89 THEN GOTO 2250
+ 2260         VDUG%,8
+ 2270         IF G% = 78 THEN CLEAR:GOTO90
+ 2280         PRINT'"Play tape"'
+ 2290         CHAIN""
+ 2300         END

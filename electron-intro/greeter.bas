@@ -1,0 +1,43 @@
+   10 DIM NAME$(20), RMARK$(20)
+   20 NUMBER_OF_PEOPLE=0
+   30 CLS
+   40 PROCGREET
+   50 
+   60 DEF PROCGREET
+   70 FOUND=FALSE
+   80 PRINT''''"Good morning! How are you"
+  100 INPUT REPLY$
+  130 PROCCHECK("ILL", "I'm sorry to hear that.")
+  140 PROCCHECK("NOT", "I'm not feeling too good myself, actually.")
+  150 PROCCHECK("VERY WELL", "That is good to hear!")
+  160 IF FOUND=FALSE THEN PRINT "I am quite well too, thank you."
+  170 PROCIDENTIFY
+  175 PROCGREET
+  180 ENDPROC
+  190 
+  200 DEF PROCCHECK(TEST$, RMARK$)
+  205 IF LEN(REPLY$)<LEN(TEST$)THEN ENDPROC
+  210 IF INSTR(REPLY$,TEST$)<>0 THEN PRINT RMARK$: FOUND=TRUE
+  220 ENDPROC
+  230 
+  240 DEF PROCIDENTIFY
+  260 RECOGNISED=FALSE
+  270 PRINT"What name are you usually called by"
+  280 INPUT REPLY$
+  290 PRINT "Ah! You are called "REPLY$".  Hello!"
+  300 FOR LOOP = 1 TO NUMBER_OF_PEOPLE
+  310   IF REPLY$=NAME$(LOOP) THEN PRINT RMARK$(LOOP)"! I remember!":RECOGNISED=TRUE
+  320 NEXT LOOP
+  330 IF RECOGNISED=FALSE THEN PROCNEWPERSON(REPLY$)
+  335 PRINT"May I greet the next person, please?"
+  340 ENDPROC
+  350 
+  360 DEF PROCNEWPERSON(NAME$)
+  370 PRINT"I don't think I have met you before."
+  380 PRINT"What shall I say when I meet you next time?"
+  390 INPUT RMARK$
+  400 NUMBER_OF_PEOPLE=NUMBER_OF_PEOPLE+1
+  410 NAME$(NUMBER_OF_PEOPLE)=NAME$
+  420 RMARK$(NUMBER_OF_PEOPLE)=RMARK$
+  430 PRINT"Thank you! I shall remember that."
+  440 ENDPROC
