@@ -1,10 +1,19 @@
 # BBC BASIC repo
 
-Software recovered from 1983-1986 cassette tape,
-Converted to Wave WAV files, then converted to Unified Emulator Format UEF.
+Software for BBC Micro and Acorn Electron, recovered from 1983-1986 cassette tape.
 
-WAV files can be loaded onto the original micros by playing them from your PC, 
-instead of using a cassette player and tape.
+# Instructions for converting tape files to run on emulators, extracting BASIC code, and playing games:
+D:\users\ianbo\Documents\Business\Bond-and-Pollard\Admin\IT\source-repository\acorn-wav-to-uef\documents\Convert tape to PC emulator files.docx
+
+1. Convert the tape audio to a digital Wave WAV file.
+2. Convert the WAV to Uniform Emulator Format UEF.
+3. Load the UEF into a BBC Micro Emulator.
+4. List and save the BASIC source code as a .bas file.
+5. Load the .bas into BBC BASIC for Windows Emulator.
+
+
+WAV files can be loaded onto the original microcomputers by playing them with your PC media player, 
+instead of using a tape recorder and cassette tape.
 
 You run UEF files on Acorn Electron emulator Elkulator, and BeebEm BBC Micro emulator.
 There is also a BBC BASIC emulator.
@@ -16,13 +25,13 @@ Electron and BBC Micro software is not always cross-compatible.
 # Online Acorn software archive:
 http://www.stairwaytohell.com/  
 
-# Instructions for converting tape files, and playing games:
-D:\users\ianbo\Documents\Business\Bond-and-Pollard\Admin\IT\source-repository\acorn-game-convert\documents\Convert tape to PC emulator files.docx
+
 
 # File naming:
 
 <name>.bas            BASIC source code
-<name>_E.wav          Electron software Wave file - load on Acorn Electron Micro
-<name>_E.uef          Electron software that runs on Elkulator Emulator
+<name>.wav            Wave digital audio file that replaces cassette tape, use to run programs on original micros
+<name>.uef            Unified Emulator Format file containing software programs that run on emulators.
+<name>_E.uef          Electron Unified Emulator Format software that runs on Acorn Electron Elkulator Emulator
 <name>_iab.<ext>      Program written by Ian Bond
  
