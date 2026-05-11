@@ -32,6 +32,7 @@ http://www.stairwaytohell.com/
 <name>.bas            BASIC source code
 <name>.wav            Wave digital audio file that replaces cassette tape, use to run programs on original micros
 <name>.uef            Unified Emulator Format file containing software programs that run on emulators.
-<name>_E.uef          Electron Unified Emulator Format software that runs on Acorn Electron Elkulator Emulator
-<name>_iab.<ext>      Program written by Ian Bond
+<name>_B.<ext>        BBC Micro compatible emulator software that runs on BeebEm.
+<name>_E.<ext>        Acorn Electron compatible software that runs on the Elkulator Emulator.
+<name>_iab.<ext>      Program written by Ian Bond.
  
