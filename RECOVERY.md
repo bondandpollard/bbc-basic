@@ -4,7 +4,8 @@
 
 A guide to recovering BBC Micro and Acorn Electron software from cassette tape, converting it into PC emulator files and extracting the original BBC BASIC source code.
 
-This guide is adapted from my illustrated Word document, *Acorn Tape Converter: Convert BBC Micro tapes to PC Emulator Files*, maintained in `acorn-wav-to-uef/documents/Convert tape to PC emulator files.docx`.
+This guide is adapted from my illustrated Word document,
+[Acorn Tape Converter: Convert BBC Micro tapes to PC Emulator Files](https://github.com/bondandpollard/acorn-wav-to-uef/blob/main/documents/Convert%20tape%20to%20PC%20emulator%20files.docx).
 
 ## Contents
 
@@ -301,12 +302,13 @@ The conversion and emulation tools are third-party software. Their original auth
 
 In December 2026, I converted several of my original BBC BASIC programs into modern browser applications using HTML, CSS and JavaScript.
 
-| Application | Source repository | Run in browser |
-| --- | --- | --- |
-| Asteroid | [asteroid](https://github.com/bondandpollard/asteroid) | [Play](https://bondandpollard.github.io/asteroid/web/) |
-| Star Wars | [star-wars](https://github.com/bondandpollard/star-wars) | [Play](https://bondandpollard.github.io/star-wars/web/) |
-| Aircraft Identifier | [aircraft-identifier](https://github.com/bondandpollard/aircraft-identifier) | [Open](https://bondandpollard.github.io/aircraft-identifier/web/) |
-| Aircraft Log Database | [tape-database](https://github.com/bondandpollard/tape-database) | [Open](https://bondandpollard.github.io/tape-database/web/) |
+| Repository | Purpose |
+| --- | --- |
+| [bbc-basic](https://github.com/bondandpollard/bbc-basic) | Archive of my original BBC BASIC programs, WAV recordings and UEF tape images |
+| `games-bbc` | Separate archive of BBC Micro and Acorn Electron games in disk, UEF and WAV formats |
+| [acorn-tape-reader](https://github.com/bondandpollard/acorn-tape-reader) | Acorn Tape Reader by Dominic Ford |
+| [acorn-wav-to-uef](https://github.com/bondandpollard/acorn-wav-to-uef) | My working installation of the WAV-to-UEF utility, example files and the illustrated Word guide |
+| [acorn-uef-to-wav](https://github.com/bondandpollard/acorn-uef-to-wav) | FreeUEF utility for converting UEF images to audio |
 
 Each application repository retains the original recovered BASIC source alongside the modern implementation, documentation and automated regression tests. The original WAV and UEF files are preserved centrally in this archive rather than duplicated across application repositories.
 

@@ -48,6 +48,14 @@ In December 2026, I converted several of my original BBC BASIC programs into mod
 
 The separate `games-bbc` repository contains an archive of BBC Micro and Acorn Electron games in disk image, UEF and WAV formats.
 
-The recovery utilities are maintained separately in `acorn-tape-reader`, `acorn-wav-to-uef` and `acorn-uef-to-wav`. The original authors' documentation and licences are retained in those repositories. See [RECOVERY.md](RECOVERY.md) for details of the utilities and the illustrated Word guide.
+The recovery utilities are maintained separately:
+
+- [acorn-tape-reader](https://github.com/bondandpollard/acorn-tape-reader)
+- [acorn-wav-to-uef](https://github.com/bondandpollard/acorn-wav-to-uef)
+- [acorn-uef-to-wav](https://github.com/bondandpollard/acorn-uef-to-wav)
+
+See [RECOVERY.md](RECOVERY.md) for details of the utilities and the illustrated Word guide.
 
 Online Acorn software archive: [Stairway to Hell](http://www.stairwaytohell.com/).
+
+
