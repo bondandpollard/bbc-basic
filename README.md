@@ -4,6 +4,17 @@ An archive of my original BBC BASIC software for the BBC Micro and Acorn Electro
 
 I purchased my Acorn Electron in 1984 and used it to learn programming, write applications and develop games. The original WAV recordings, UEF tape images and recovered BASIC source code are preserved in this repository.
 
+## Licence
+
+Copyright (c) 1984-2026 Ian Bond — original BBC BASIC software.
+Copyright (c) 2026 Bond & Pollard Ltd — software recovery and documentation.
+
+Released under the MIT Licence. See [LICENSE](LICENSE) for details.
+
+The licence applies to our original software and documentation.
+Any third-party software or material retains its original copyright
+and licensing terms.
+
 ## Software recovery
 
 See [Acorn Software Recovery and Preservation](RECOVERY.md) for detailed instructions on converting cassette tapes to emulator files, extracting BASIC source code and running programs on original hardware.
