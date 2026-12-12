@@ -17,13 +17,16 @@ This guide is adapted from my illustrated Word document,
 - [Running UEF files in an emulator](#running-uef-files-in-an-emulator)
 - [Converting UEF back to WAV](#converting-uef-back-to-wav)
 - [Recovering BBC BASIC source code](#recovering-bbc-basic-source-code)
-- [Software preservation and restoration](#software-preservation-and-restoration)
+- [Direct WAV-to-BASIC conversion](#direct-wav-to-basic-conversion)
+- [Software archives](#software-archives)
+- [Conversion utilities](#conversion-utilities)
+- [Modern restorations and applications](#modern-restorations-and-applications)
 
 ## Introduction
 
 The BBC Microcomputer, first sold in 1981, was developed by Acorn Computers for the BBC's Computer Literacy Project. The Acorn Electron was introduced in 1983 as a cheaper alternative to the BBC Micro.
 
-I purchased my Acorn Electron in 1984. It was my first computer, and I used it to play games and learn programming. I wrote my own BASIC programs and stored them on audio cassette.
+The Acorn Electron was my first computer, and I used it to play games and learn programming. I wrote my own BASIC programs and stored them on audio cassette.
 
 Magnetic tape is fragile and will eventually deteriorate or break. Digitising the original recordings allows the software to be preserved, run on modern PC emulators and, where it was written in BASIC, recovered as editable source code.
 
@@ -77,6 +80,7 @@ WAV files preserve the audio signal and can also be played into original hardwar
 | [BeebEm](http://www.mkw.me.uk/beebem/) | BBC Micro emulator and BASIC listing extraction |
 | [BBC BASIC for Windows](https://www.bbcbasic.co.uk/bbcsdl/index.html) | Modern BBC BASIC implementation for editing and running BASIC programs |
 | [FreeUEF](http://electrem.emuunlim.com/Tools.html) | Converts UEF tape images back to WAV audio |
+| [Acorn WAV to BASIC](https://github.com/bondandpollard/acorn-wav-to-basic) | Direct recovery of readable BBC BASIC source from a single-file cassette WAV (MIT Licence) |
 
 ### Other essentials
 
@@ -284,34 +288,56 @@ BBC BASIC for Windows can open and format BASIC listings, insert spaces after li
 
 For preservation, retain the original recovered listings separately from any reformatted or modified versions. Keep the corresponding WAV recordings and UEF files as evidence of the original software.
 
-## Software preservation and restoration
+## Direct WAV-to-BASIC conversion
 
-The repositories are maintained separately according to their purpose:
+In December 2026, we developed [Acorn WAV to BASIC](https://github.com/bondandpollard/acorn-wav-to-basic), a Python utility that extracts readable BBC BASIC source directly from Acorn cassette WAV recordings. It decodes standard 1,200-baud audio, validates the cassette block CRC checksums and detokenises the recovered BASIC program. No intermediate UEF file or emulator is required for conversion.
+
+Install Python 3.10 or later, clone or download the utility and run the following commands from its repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python wav_to_basic.py asteroid_iab.wav -o asteroid_recovered.bas
+```
+
+The example assumes that the WAV file is in the current directory; an explicit path may also be supplied. Obtain the original recording from the [BBC BASIC archive](https://github.com/bondandpollard/bbc-basic/blob/main/wav/asteroid_iab.wav). The utility can optionally save the original tokenised BASIC binary using `--binary asteroid_tokenised.bin`. It does not overwrite existing output files.
+
+The original Asteroid recording was recovered successfully and the recovered listing ran in an emulator. A subsequent conversion of the original Star Wars recording was also successful. The initial utility is intended for a single complete BASIC file, not arbitrary machine-code recordings, damaged tapes or recordings containing multiple programs. For example, the two-file Aircraft Identifier recording should continue to be recovered using the established WAV–UEF–emulator method described above.
+
+Keep the original WAV recordings and any UEF images; direct source recovery is an additional option, not a replacement for tape preservation. See the utility's README for installation, options, tests and current limitations.
+
+## Software archives
 
 | Repository | Purpose |
 | --- | --- |
-| `bbc-basic` (this repository) | Archive of my original BBC BASIC programs, WAV recordings and UEF tape images |
-| `games-bbc` | Separate archive of BBC Micro and Acorn Electron games in disk, UEF and WAV formats |
-| `acorn-tape-reader` | Acorn Tape Reader by Dominic Ford |
-| `acorn-wav-to-uef` | My working installation of the WAV-to-UEF utility, example files and the illustrated Word guide |
-| `acorn-uef-to-wav` | FreeUEF utility for converting UEF images to audio |
+| [bbc-basic](https://github.com/bondandpollard/bbc-basic) | Archive of my recovered BBC BASIC software, original WAV recordings, UEF tape images and recovery documentation. |
+| `games-bbc` | Separate archive of original BBC Micro and Acorn Electron games in disk image, UEF and WAV formats. |
 
-The conversion and emulation tools are third-party software. Their original authors' documentation and licence terms should be retained.
+Original recordings and tape images are retained in the appropriate archives rather than duplicated in each modern application repository. Third-party software remains subject to its original copyright and distribution terms.
 
-### Modern software restorations
+## Conversion utilities
 
-In December 2026, I converted several of my original BBC BASIC programs into modern browser applications using HTML, CSS and JavaScript.
+| Repository | Conversion | Purpose and authorship |
+| --- | --- | --- |
+| [acorn-tape-reader](https://github.com/bondandpollard/acorn-tape-reader) | WAV → UEF / binary | Dominic Ford's Acorn Tape Reader (GNU GPL v3). [Original project](https://github.com/dcf21/acorn-tape-reader). |
+| [acorn-wav-to-uef](https://github.com/bondandpollard/acorn-wav-to-uef) | WAV → UEF | My working installation of Acorn Tape Reader, example files and the illustrated [Word guide](https://github.com/bondandpollard/acorn-wav-to-uef/blob/main/documents/Convert%20tape%20to%20PC%20emulator%20files.docx). The utility retains its original GPL licence. |
+| [acorn-uef-to-wav](https://github.com/bondandpollard/acorn-uef-to-wav) | UEF → WAV | FreeUEF v0.9 by Thomas Harte. Original redistribution terms have not been established; no additional licence is granted. |
+| [acorn-wav-to-basic](https://github.com/bondandpollard/acorn-wav-to-basic) | WAV → BASIC | Our Python utility for direct recovery of BBC BASIC source, without UEF conversion or an emulator (MIT Licence). |
 
-| Repository | Purpose |
-| --- | --- |
-| [bbc-basic](https://github.com/bondandpollard/bbc-basic) | Archive of my original BBC BASIC programs, WAV recordings and UEF tape images |
-| `games-bbc` | Separate archive of BBC Micro and Acorn Electron games in disk, UEF and WAV formats |
-| [acorn-tape-reader](https://github.com/bondandpollard/acorn-tape-reader) | Acorn Tape Reader by Dominic Ford |
-| [acorn-wav-to-uef](https://github.com/bondandpollard/acorn-wav-to-uef) | My working installation of the WAV-to-UEF utility, example files and the illustrated Word guide |
-| [acorn-uef-to-wav](https://github.com/bondandpollard/acorn-uef-to-wav) | FreeUEF utility for converting UEF images to audio |
+The existing WAV–UEF–BASIC method remains useful for preserving software as tape images, running it in emulators and recovering programs containing multiple files. The direct WAV-to-BASIC utility complements this method; its initial release is intended for a single, complete, standard 1,200-baud BBC BASIC program per WAV recording.
 
-Each application repository retains the original recovered BASIC source alongside the modern implementation, documentation and automated regression tests. The original WAV and UEF files are preserved centrally in this archive rather than duplicated across application repositories.
+## Modern restorations and applications
 
-These programs can now run in a modern web browser without the original hardware or an emulator.
+In December 2026, I converted several of my original BBC BASIC programs into modern browser applications using HTML, CSS and JavaScript. This work also inspired the development of new and enhanced games.
+
+| Application | Type | Source repository | Run in browser |
+| --- | --- | --- | --- |
+| Asteroid | Original restoration | [asteroid](https://github.com/bondandpollard/asteroid) | [Play](https://bondandpollard.github.io/asteroid/web/) |
+| Asteroid Storm | Enhanced game | [asteroid-storm](https://github.com/bondandpollard/asteroid-storm) | [Play](https://bondandpollard.github.io/asteroid-storm/web/) |
+| Star Wars | Original restoration | [star-wars](https://github.com/bondandpollard/star-wars) | [Play](https://bondandpollard.github.io/star-wars/web/) |
+| Star Fighter | New game | [star-fighter](https://github.com/bondandpollard/star-fighter) | [Play](https://bondandpollard.github.io/star-fighter/web/) |
+| Aircraft Identifier | Original restoration | [aircraft-identifier](https://github.com/bondandpollard/aircraft-identifier) | [Open](https://bondandpollard.github.io/aircraft-identifier/web/) |
+| Aircraft Log Database | Original restoration | [tape-database](https://github.com/bondandpollard/tape-database) | [Open](https://bondandpollard.github.io/tape-database/web/) |
+
+The four restoration repositories retain the original recovered BASIC source alongside the modern implementation. Asteroid Storm and Star Fighter are separate modern games inspired by the original programs. All six repositories contain documentation and automated regression tests. Their browser applications run without the original hardware or an emulator.
 
 The restoration project preserves the chain of provenance from the original cassette recording, through digitisation and emulation, to recovered source code and a modern implementation.

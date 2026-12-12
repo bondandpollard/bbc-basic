@@ -1,8 +1,8 @@
-# BBC BASIC repo
+# BBC BASIC archive
 
 An archive of my original BBC BASIC software for the BBC Micro and Acorn Electron, recovered from cassette tapes dating from 1983–1986.
 
-I purchased my Acorn Electron in 1984 and used it to learn programming, write applications and develop games. The original WAV recordings, UEF tape images and recovered BASIC source code are preserved in this repository.
+The Acorn Electron was my first computer, and I used it to learn programming, write applications and develop games. The original WAV recordings, UEF tape images and recovered BASIC source code are preserved in this repository.
 
 ## Licence
 
@@ -33,18 +33,42 @@ UEF files can be run using [Elkulator](https://www.elkulator.acornelectron.co.uk
 
 **NB:** Electron and BBC Micro software is not always cross-compatible.
 
+For single-file BBC BASIC recordings, [Acorn WAV to BASIC](https://github.com/bondandpollard/acorn-wav-to-basic) can recover readable source directly from WAV without an intermediate UEF file or emulator. See the [direct conversion instructions](RECOVERY.md#direct-wav-to-basic-conversion) for details and limitations.
+
+## Software archives
+
+| Repository | Purpose |
+| --- | --- |
+| [bbc-basic](https://github.com/bondandpollard/bbc-basic) | Archive of my recovered BBC BASIC software, original WAV recordings, UEF tape images and recovery documentation. |
+| `games-bbc` | Separate archive of original BBC Micro and Acorn Electron games in disk image, UEF and WAV formats. |
+
+Original recordings and tape images are retained in the appropriate archives rather than duplicated in each modern application repository. Third-party software remains subject to its original copyright and distribution terms.
+
+## Conversion utilities
+
+| Repository | Conversion | Purpose and authorship |
+| --- | --- | --- |
+| [acorn-tape-reader](https://github.com/bondandpollard/acorn-tape-reader) | WAV → UEF / binary | Dominic Ford's Acorn Tape Reader (GNU GPL v3). [Original project](https://github.com/dcf21/acorn-tape-reader). |
+| [acorn-wav-to-uef](https://github.com/bondandpollard/acorn-wav-to-uef) | WAV → UEF | My working installation of Acorn Tape Reader, example files and the illustrated [Word guide](https://github.com/bondandpollard/acorn-wav-to-uef/blob/main/documents/Convert%20tape%20to%20PC%20emulator%20files.docx). The utility retains its original GPL licence. |
+| [acorn-uef-to-wav](https://github.com/bondandpollard/acorn-uef-to-wav) | UEF → WAV | FreeUEF v0.9 by Thomas Harte. Original redistribution terms have not been established; no additional licence is granted. |
+| [acorn-wav-to-basic](https://github.com/bondandpollard/acorn-wav-to-basic) | WAV → BASIC | Our Python utility for direct recovery of BBC BASIC source, without UEF conversion or an emulator (MIT Licence). |
+
+The existing WAV–UEF–BASIC method remains useful for preserving software as tape images, running it in emulators and recovering programs containing multiple files. The direct WAV-to-BASIC utility complements this method; its initial release is intended for a single, complete, standard 1,200-baud BBC BASIC program per WAV recording.
+
 ## Modern restorations and applications
 
-In December 2026, I converted several of my original BBC BASIC programs into modern browser applications using HTML, CSS and JavaScript. This work also inspired the development of new and enhanced games using modern software development techniques.
+In December 2026, I converted several of my original BBC BASIC programs into modern browser applications using HTML, CSS and JavaScript. This work also inspired the development of new and enhanced games.
 
-| Application | Source repository | Run in browser |
-| --- | --- | --- |
-| Asteroid | [asteroid](https://github.com/bondandpollard/asteroid) | [Play](https://bondandpollard.github.io/asteroid/web/) |
-| Asteroid Storm (enhanced edition) | [asteroid-storm](https://github.com/bondandpollard/asteroid-storm) | [Play](https://bondandpollard.github.io/asteroid-storm/web/) |
-| Star Wars | [star-wars](https://github.com/bondandpollard/star-wars) | [Play](https://bondandpollard.github.io/star-wars/web/) |
-| Star Fighter | [star-fighter](https://github.com/bondandpollard/star-fighter) | [Play](https://bondandpollard.github.io/star-fighter/web/) |
-| Aircraft Identifier | [aircraft-identifier](https://github.com/bondandpollard/aircraft-identifier) | [Open](https://bondandpollard.github.io/aircraft-identifier/web/) |
-| Aircraft Log Database | [tape-database](https://github.com/bondandpollard/tape-database) | [Open](https://bondandpollard.github.io/tape-database/web/) |
+| Application | Type | Source repository | Run in browser |
+| --- | --- | --- | --- |
+| Asteroid | Original restoration | [asteroid](https://github.com/bondandpollard/asteroid) | [Play](https://bondandpollard.github.io/asteroid/web/) |
+| Asteroid Storm | Enhanced game | [asteroid-storm](https://github.com/bondandpollard/asteroid-storm) | [Play](https://bondandpollard.github.io/asteroid-storm/web/) |
+| Star Wars | Original restoration | [star-wars](https://github.com/bondandpollard/star-wars) | [Play](https://bondandpollard.github.io/star-wars/web/) |
+| Star Fighter | New game | [star-fighter](https://github.com/bondandpollard/star-fighter) | [Play](https://bondandpollard.github.io/star-fighter/web/) |
+| Aircraft Identifier | Original restoration | [aircraft-identifier](https://github.com/bondandpollard/aircraft-identifier) | [Open](https://bondandpollard.github.io/aircraft-identifier/web/) |
+| Aircraft Log Database | Original restoration | [tape-database](https://github.com/bondandpollard/tape-database) | [Open](https://bondandpollard.github.io/tape-database/web/) |
+
+The four restoration repositories retain the original recovered BASIC source alongside the modern implementation. Asteroid Storm and Star Fighter are separate modern games inspired by the original programs. All six repositories contain documentation and automated regression tests. Their browser applications run without the original hardware or an emulator.
 
 ## File naming
 
@@ -57,16 +81,8 @@ In December 2026, I converted several of my original BBC BASIC programs into mod
 | `<name>_E.<ext>` | Acorn Electron-compatible software for use with Elkulator. |
 | `<name>_iab.<ext>` | Program written by Ian Bond. |
 
-## Related repositories and resources
+## Further resources
 
-The separate `games-bbc` repository contains an archive of BBC Micro and Acorn Electron games in disk image, UEF and WAV formats.
-
-The recovery utilities are maintained separately:
-
-- [acorn-tape-reader](https://github.com/bondandpollard/acorn-tape-reader)
-- [acorn-wav-to-uef](https://github.com/bondandpollard/acorn-wav-to-uef)
-- [acorn-uef-to-wav](https://github.com/bondandpollard/acorn-uef-to-wav)
-
-See [RECOVERY.md](RECOVERY.md) for details of the utilities and the illustrated Word guide.
-
-Online Acorn software archive: [Stairway to Hell](http://www.stairwaytohell.com/).
+- [Acorn Software Recovery and Preservation](RECOVERY.md) — detailed recovery instructions and worked examples.
+- [Illustrated Word recovery guide](https://github.com/bondandpollard/acorn-wav-to-uef/blob/main/documents/Convert%20tape%20to%20PC%20emulator%20files.docx) — original cassette-to-emulator method.
+- [Stairway to Hell](http://www.stairwaytohell.com/) — online Acorn software archive.
