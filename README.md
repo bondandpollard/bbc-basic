@@ -33,14 +33,16 @@ UEF files can be run using [Elkulator](https://www.elkulator.acornelectron.co.uk
 
 **NB:** Electron and BBC Micro software is not always cross-compatible.
 
-## Modern software restorations
+## Modern restorations and applications
 
-In December 2026, I converted several of my original BBC BASIC programs into modern browser applications using HTML, CSS and JavaScript. Each application repository retains the original recovered BASIC source alongside the modern implementation, documentation and automated regression tests.
+In December 2026, I converted several of my original BBC BASIC programs into modern browser applications using HTML, CSS and JavaScript. This work also inspired the development of new and enhanced games using modern software development techniques.
 
 | Application | Source repository | Run in browser |
 | --- | --- | --- |
 | Asteroid | [asteroid](https://github.com/bondandpollard/asteroid) | [Play](https://bondandpollard.github.io/asteroid/web/) |
+| Asteroid Storm (enhanced edition) | [asteroid-storm](https://github.com/bondandpollard/asteroid-storm) | [Play](https://bondandpollard.github.io/asteroid-storm/web/) |
 | Star Wars | [star-wars](https://github.com/bondandpollard/star-wars) | [Play](https://bondandpollard.github.io/star-wars/web/) |
+| Star Fighter | [star-fighter](https://github.com/bondandpollard/star-fighter) | [Play](https://bondandpollard.github.io/star-fighter/web/) |
 | Aircraft Identifier | [aircraft-identifier](https://github.com/bondandpollard/aircraft-identifier) | [Open](https://bondandpollard.github.io/aircraft-identifier/web/) |
 | Aircraft Log Database | [tape-database](https://github.com/bondandpollard/tape-database) | [Open](https://bondandpollard.github.io/tape-database/web/) |
 
@@ -68,5 +70,3 @@ The recovery utilities are maintained separately:
 See [RECOVERY.md](RECOVERY.md) for details of the utilities and the illustrated Word guide.
 
 Online Acorn software archive: [Stairway to Hell](http://www.stairwaytohell.com/).
-
-
