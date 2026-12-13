@@ -19,7 +19,7 @@ and licensing terms.
 
 See [Acorn Software Recovery and Preservation](RECOVERY.md) for detailed instructions on converting cassette tapes to emulator files, extracting BASIC source code and running programs on original hardware.
 
-The recovery process is:
+The established WAV–UEF–emulator recovery process is:
 
 1. Convert the cassette audio to a digital WAV file.
 2. Convert the WAV file to Unified Emulator Format (UEF) using [Acorn Tape Reader by Dominic Ford](https://github.com/dcf21/acorn-tape-reader).
@@ -33,7 +33,13 @@ UEF files can be run using [Elkulator](https://www.elkulator.acornelectron.co.uk
 
 **NB:** Electron and BBC Micro software is not always cross-compatible.
 
-For single-file BBC BASIC recordings, [Acorn WAV to BASIC](https://github.com/bondandpollard/acorn-wav-to-basic) can recover readable source directly from WAV without an intermediate UEF file or emulator. See the [direct conversion instructions](RECOVERY.md#direct-wav-to-basic-conversion) for details and limitations.
+### Direct WAV-to-BASIC conversion
+
+**[From Sound to Software — run Acorn WAV to BASIC online](https://bondandpollard.github.io/acorn-wav-to-basic/web/)**
+
+For supported single-file BBC BASIC recordings, the browser application recovers readable source directly from WAV without Python, an intermediate UEF file or an emulator. Load a local WAV recording, listen to the original cassette audio, watch the actual decoded waveform, bits, bytes and BASIC tokens, and download the recovered listing. The built-in Asteroid example demonstrates the process using my original 1985 recording.
+
+All conversion takes place locally in the browser. A [Python command-line converter](https://github.com/bondandpollard/acorn-wav-to-basic) is also available. See the [direct conversion instructions](RECOVERY.md#direct-wav-to-basic-conversion) for usage and limitations.
 
 ## Software archives
 
@@ -51,9 +57,9 @@ Original recordings and tape images are retained in the appropriate archives rat
 | [acorn-tape-reader](https://github.com/bondandpollard/acorn-tape-reader) | WAV → UEF / binary | Dominic Ford's Acorn Tape Reader (GNU GPL v3). [Original project](https://github.com/dcf21/acorn-tape-reader). |
 | [acorn-wav-to-uef](https://github.com/bondandpollard/acorn-wav-to-uef) | WAV → UEF | My working installation of Acorn Tape Reader, example files and the illustrated [Word guide](https://github.com/bondandpollard/acorn-wav-to-uef/blob/main/documents/Convert%20tape%20to%20PC%20emulator%20files.docx). The utility retains its original GPL licence. |
 | [acorn-uef-to-wav](https://github.com/bondandpollard/acorn-uef-to-wav) | UEF → WAV | FreeUEF v0.9 by Thomas Harte. Original redistribution terms have not been established; no additional licence is granted. |
-| [acorn-wav-to-basic](https://github.com/bondandpollard/acorn-wav-to-basic) | WAV → BASIC | Our Python utility for direct recovery of BBC BASIC source, without UEF conversion or an emulator (MIT Licence). |
+| [acorn-wav-to-basic](https://github.com/bondandpollard/acorn-wav-to-basic) | WAV → BASIC | Browser converter and interactive visualiser, with an optional Python command-line utility (MIT Licence). [Run online](https://bondandpollard.github.io/acorn-wav-to-basic/web/). |
 
-The existing WAV–UEF–BASIC method remains useful for preserving software as tape images, running it in emulators and recovering programs containing multiple files. The direct WAV-to-BASIC utility complements this method; its initial release is intended for a single, complete, standard 1,200-baud BBC BASIC program per WAV recording.
+The existing WAV–UEF–BASIC method remains useful for preserving software as tape images, running it in emulators and recovering programs containing multiple files. The direct WAV-to-BASIC converter complements this method and supports a single, complete, standard 1,200-baud BBC BASIC file per WAV recording.
 
 ## Modern restorations and applications
 

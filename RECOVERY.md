@@ -32,7 +32,7 @@ Magnetic tape is fragile and will eventually deteriorate or break. Digitising th
 
 Both the BBC Micro and Acorn Electron ran BBC BASIC and 6502 assembly programs, but hardware differences mean that not all software will run on both machines.
 
-The recovery process is:
+The established WAV–UEF–emulator recovery process is:
 
 ```text
 BBC Micro / Acorn Electron
@@ -54,6 +54,8 @@ Recovered BASIC source (.bas)
 ```
 
 WAV files preserve the audio signal and can also be played into original hardware. UEF (Unified Emulator Format) files represent emulated tape images. The `.bas` files contain the recovered BASIC text suitable for editing and version control.
+
+For supported single-file BASIC recordings, the [direct WAV-to-BASIC converter](#direct-wav-to-basic-conversion) provides a shorter route from WAV audio to editable source without an emulator. Keep the original WAV recording regardless of the conversion route.
 
 ## Equipment and software
 
@@ -80,7 +82,7 @@ WAV files preserve the audio signal and can also be played into original hardwar
 | [BeebEm](http://www.mkw.me.uk/beebem/) | BBC Micro emulator and BASIC listing extraction |
 | [BBC BASIC for Windows](https://www.bbcbasic.co.uk/bbcsdl/index.html) | Modern BBC BASIC implementation for editing and running BASIC programs |
 | [FreeUEF](http://electrem.emuunlim.com/Tools.html) | Converts UEF tape images back to WAV audio |
-| [Acorn WAV to BASIC](https://github.com/bondandpollard/acorn-wav-to-basic) | Direct recovery of readable BBC BASIC source from a single-file cassette WAV (MIT Licence) |
+| [Acorn WAV to BASIC](https://github.com/bondandpollard/acorn-wav-to-basic) | Direct WAV-to-BASIC recovery and interactive visualisation; [run in a browser](https://bondandpollard.github.io/acorn-wav-to-basic/web/) or use the optional Python utility (MIT Licence) |
 
 ### Other essentials
 
@@ -290,7 +292,24 @@ For preservation, retain the original recovered listings separately from any ref
 
 ## Direct WAV-to-BASIC conversion
 
-In December 2026, we developed [Acorn WAV to BASIC](https://github.com/bondandpollard/acorn-wav-to-basic), a Python utility that extracts readable BBC BASIC source directly from Acorn cassette WAV recordings. It decodes standard 1,200-baud audio, validates the cassette block CRC checksums and detokenises the recovered BASIC program. No intermediate UEF file or emulator is required for conversion.
+In December 2026, we developed [Acorn WAV to BASIC](https://github.com/bondandpollard/acorn-wav-to-basic), a Python utility and browser application that extract readable BBC BASIC source directly from Acorn cassette WAV recordings. They decode standard 1,200-baud audio, validate the cassette block CRC checksums and detokenise the recovered BASIC program. No intermediate UEF file or emulator is required for conversion.
+
+### From Sound to Software — browser converter and visualiser
+
+**[Launch the browser application](https://bondandpollard.github.io/acorn-wav-to-basic/web/)**
+
+No installation, Python runtime or emulator is needed. All decoding takes place locally in the browser; recordings and recovered listings are not uploaded to a server.
+
+1. Open the application and select **Load Asteroid sample** to explore the conversion of my original 1985 Asteroid recording, or select **Load WAV file** to decode your own supported recording.
+2. Check the recovered cassette filename, block count and BASIC line count. The application validates the recording before enabling playback of its conversion trace.
+3. Use **Play** to animate the conversion from audio waveform to decoded binary bits, bytes, validated cassette blocks and BASIC source. Use Pause, Step, Previous and the speed and stage controls to inspect the data.
+4. For a loaded WAV, use the audio player to hear the original cassette sounds. Audio playback is independent of the slowed visual animation.
+5. Select **Download recovered BASIC** when the listing is available. Retain the original WAV separately.
+6. Load another WAV to replace the previous conversion. **Reset playback** restarts the current visualisation; **Clear recording** removes the current recording and recovered program.
+
+The browser application supports a single complete standard 1,200-baud BBC BASIC file, uncompressed 8-bit or 16-bit PCM WAV, mono or stereo (first channel), sample rates from 22,050 to 192,000 Hz, and recordings within the application's limits of 32 MiB and 16 million sample frames. It rejects invalid or unsupported recordings rather than presenting stale recovered source as a new result. See the [visualiser documentation](https://github.com/bondandpollard/acorn-wav-to-basic/blob/main/VISUALISER.md) for implementation details, controls and test results.
+
+### Optional Python command-line conversion
 
 Install Python 3.10 or later, clone or download the utility and run the following commands from its repository root:
 
@@ -299,11 +318,15 @@ python -m pip install -r requirements.txt
 python wav_to_basic.py asteroid_iab.wav -o asteroid_recovered.bas
 ```
 
-The example assumes that the WAV file is in the current directory; an explicit path may also be supplied. Obtain the original recording from the [BBC BASIC archive](https://github.com/bondandpollard/bbc-basic/blob/main/wav/asteroid_iab.wav). The utility can optionally save the original tokenised BASIC binary using `--binary asteroid_tokenised.bin`. It does not overwrite existing output files.
+The example assumes that the WAV file is in the current directory; an explicit path may also be supplied. Obtain the original recording from the [BBC BASIC archive](wav/asteroid_iab.wav). The utility can optionally save the original tokenised BASIC binary using `--binary asteroid_tokenised.bin`, and generate a JSON visualisation trace using `--trace asteroid_trace.json`. It does not overwrite existing output files. Use **Open JSON trace** in the browser application to explore a trace generated by Python.
 
-The original Asteroid recording was recovered successfully and the recovered listing ran in an emulator. A subsequent conversion of the original Star Wars recording was also successful. The initial utility is intended for a single complete BASIC file, not arbitrary machine-code recordings, damaged tapes or recordings containing multiple programs. For example, the two-file Aircraft Identifier recording should continue to be recovered using the established WAV–UEF–emulator method described above.
+### Verification and limitations
 
-Keep the original WAV recordings and any UEF images; direct source recovery is an additional option, not a replacement for tape preservation. See the utility's README for installation, options, tests and current limitations.
+The original Asteroid recording was recovered successfully and the recovered listing ran in an emulator. A subsequent Python conversion of the original Star Wars recording was also successful. The JavaScript decoder reproduced the Asteroid binary and recovered BASIC listing exactly in automated comparison with the Python reference. The revised browser application was accepted locally by the developer on 13 December 2026 and is published on GitHub Pages. See the [converter README](https://github.com/bondandpollard/acorn-wav-to-basic) for recorded results and current limitations.
+
+Direct conversion is intended for a single complete BASIC file, not arbitrary machine-code recordings, damaged tapes or recordings containing multiple files. For example, the two-file Aircraft Identifier recording should continue to be recovered using the established WAV–UEF–emulator method described above.
+
+Keep the original WAV recordings and any UEF images; direct source recovery is an additional option, not a replacement for tape preservation.
 
 ## Software archives
 
@@ -321,9 +344,9 @@ Original recordings and tape images are retained in the appropriate archives rat
 | [acorn-tape-reader](https://github.com/bondandpollard/acorn-tape-reader) | WAV → UEF / binary | Dominic Ford's Acorn Tape Reader (GNU GPL v3). [Original project](https://github.com/dcf21/acorn-tape-reader). |
 | [acorn-wav-to-uef](https://github.com/bondandpollard/acorn-wav-to-uef) | WAV → UEF | My working installation of Acorn Tape Reader, example files and the illustrated [Word guide](https://github.com/bondandpollard/acorn-wav-to-uef/blob/main/documents/Convert%20tape%20to%20PC%20emulator%20files.docx). The utility retains its original GPL licence. |
 | [acorn-uef-to-wav](https://github.com/bondandpollard/acorn-uef-to-wav) | UEF → WAV | FreeUEF v0.9 by Thomas Harte. Original redistribution terms have not been established; no additional licence is granted. |
-| [acorn-wav-to-basic](https://github.com/bondandpollard/acorn-wav-to-basic) | WAV → BASIC | Our Python utility for direct recovery of BBC BASIC source, without UEF conversion or an emulator (MIT Licence). |
+| [acorn-wav-to-basic](https://github.com/bondandpollard/acorn-wav-to-basic) | WAV → BASIC | Browser converter and interactive visualiser, with an optional Python command-line utility (MIT Licence). [Run online](https://bondandpollard.github.io/acorn-wav-to-basic/web/). |
 
-The existing WAV–UEF–BASIC method remains useful for preserving software as tape images, running it in emulators and recovering programs containing multiple files. The direct WAV-to-BASIC utility complements this method; its initial release is intended for a single, complete, standard 1,200-baud BBC BASIC program per WAV recording.
+The existing WAV–UEF–BASIC method remains useful for preserving software as tape images, running it in emulators and recovering programs containing multiple files. The direct WAV-to-BASIC converter complements this method and supports a single, complete, standard 1,200-baud BBC BASIC file per WAV recording.
 
 ## Modern restorations and applications
 
