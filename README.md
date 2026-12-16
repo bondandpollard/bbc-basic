@@ -46,7 +46,8 @@ All conversion takes place locally in the browser. A [Python command-line conver
 | Repository | Purpose |
 | --- | --- |
 | [bbc-basic](https://github.com/bondandpollard/bbc-basic) | Archive of my recovered BBC BASIC software, original WAV recordings, UEF tape images and recovery documentation. |
-| `games-bbc` | Separate archive of original BBC Micro and Acorn Electron games in disk image, UEF and WAV formats. |
+| `games-bbc` (local archive) | Original BBC Micro and Acorn Electron games in disk image, UEF and WAV formats, with recovered program binaries, machine code and graphics under `acorn-electron/recovered-from-tape/`. |
+| [games-web](https://github.com/bondandpollard/games-web) | Public Retro Arcade collection of browser games, educational programs and creative tools. [Launch Retro Arcade](https://bondandpollard.github.io/games-web/). |
 
 Original recordings and tape images are retained in the appropriate archives rather than duplicated in each modern application repository. Third-party software remains subject to its original copyright and distribution terms.
 
@@ -75,6 +76,10 @@ In December 2026, I converted several of my original BBC BASIC programs into mod
 | Aircraft Log Database | Original restoration | [tape-database](https://github.com/bondandpollard/tape-database) | [Open](https://bondandpollard.github.io/tape-database/web/) |
 
 The four restoration repositories retain the original recovered BASIC source alongside the modern implementation. Asteroid Storm and Star Fighter are separate modern games inspired by the original programs. All six repositories contain documentation and automated regression tests. Their browser applications run without the original hardware or an emulator.
+
+### Retro Arcade
+
+[Retro Arcade](https://bondandpollard.github.io/games-web/) brings together restored and enhanced games, Acorn Electron tributes, educational demonstrations, creative tools and new games, including Onion Salon. The [games-web repository](https://github.com/bondandpollard/games-web) contains the arcade menu and its self-contained browser implementations; separately hosted games are linked rather than duplicated. Retro Arcade is also accessible from the [Bond & Pollard Applications page](https://www.bondpollard.co.uk/applications.php).
 
 ## File naming
 

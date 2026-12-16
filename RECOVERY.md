@@ -18,6 +18,7 @@ This guide is adapted from my illustrated Word document,
 - [Converting UEF back to WAV](#converting-uef-back-to-wav)
 - [Recovering BBC BASIC source code](#recovering-bbc-basic-source-code)
 - [Direct WAV-to-BASIC conversion](#direct-wav-to-basic-conversion)
+- [Recovering machine code and graphics from UEF](#recovering-machine-code-and-graphics-from-uef)
 - [Software archives](#software-archives)
 - [Conversion utilities](#conversion-utilities)
 - [Modern restorations and applications](#modern-restorations-and-applications)
@@ -328,12 +329,46 @@ Direct conversion is intended for a single complete BASIC file, not arbitrary ma
 
 Keep the original WAV recordings and any UEF images; direct source recovery is an additional option, not a replacement for tape preservation.
 
+## Recovering machine code and graphics from UEF
+
+Some Acorn programs use a BASIC launcher containing embedded 6502 machine code and load additional binary data from cassette. A detokenised BASIC listing alone is not a complete recovery of such a program.
+
+In December 2026, ISLAND and PLANETS from the original Acorn Electron Introductory Cassette were recovered from a UEF tape image. The recovery recorded 21 named cassette files and verified all 475 cassette data blocks using header and payload CRC-16/XMODEM checks.
+
+The recovery procedure was to:
+
+1. Preserve the source UEF and identify the required cassette files.
+2. Validate block checksums and reconstruct each complete file in block order.
+3. Retain the complete tokenised BASIC binary, including bytes after the BASIC line stream, and extract a readable listing.
+4. Inspect the BASIC loader to identify the embedded machine-code region, its destination address and associated graphics file.
+5. Extract the machine-code region and retain the original compressed graphics data. Analyse the decompression and palette-animation routines.
+6. Reconstruct MODE 2 screen memory, render a preview and document the file sizes, addresses, integrity checks and limitations. Compare the original behaviour in Elkulator where possible.
+
+| Demonstration | BASIC binary | Embedded region | Original graphics file | Reconstructed screen |
+| --- | ---: | ---: | --- | ---: |
+| ISLAND (J.C. and T.D.) | 1,792 bytes | 512 bytes | ISLESKR (14,276 bytes) | 20,480 bytes |
+| PLANETS (T.D.) | 1,536 bytes | 256 bytes | PLASKR (11,158 bytes) | 20,480 bytes |
+
+ISLAND uses a mixture of run-length encoded and uncompressed screen data; PLANETS uses run-length encoding throughout. Both use vertical-sync events and logical palette changes to create animation without rewriting the bitmap. The extracted machine-code regions also contain tables, variables or residual data, not just executable instructions. Reconstructed PNG previews show individual palette states; static code analysis is not a cycle-accurate emulation.
+
+The original materials and technical recovery notes are retained in the local `games-bbc` repository:
+
+```text
+acorn-electron/
+└── recovered-from-tape/
+    ├── intro-island/
+    └── intro-planets/
+```
+
+The recovered third-party binaries and graphics are for private preservation and analysis. No redistribution permission is inferred. The public [games-web](https://github.com/bondandpollard/games-web) project uses independently authored browser implementations, such as Retro Island, rather than redistributing these original Acorn assets. The PLANETS recovery provides a reference for the planned Retro Space Odyssey demonstration.
+
 ## Software archives
 
 | Repository | Purpose |
 | --- | --- |
 | [bbc-basic](https://github.com/bondandpollard/bbc-basic) | Archive of my recovered BBC BASIC software, original WAV recordings, UEF tape images and recovery documentation. |
-| `games-bbc` | Separate archive of original BBC Micro and Acorn Electron games in disk image, UEF and WAV formats. |
+| `games-bbc` (local archive) | Original BBC Micro and Acorn Electron games in disk image, UEF and WAV formats, with recovered program binaries, machine code and graphics under `acorn-electron/recovered-from-tape/`. |
+| [games-web](https://github.com/bondandpollard/games-web) | Public Retro Arcade collection of browser games, educational programs and creative tools. [Launch Retro Arcade](https://bondandpollard.github.io/games-web/). |
 
 Original recordings and tape images are retained in the appropriate archives rather than duplicated in each modern application repository. Third-party software remains subject to its original copyright and distribution terms.
 
@@ -362,5 +397,9 @@ In December 2026, I converted several of my original BBC BASIC programs into mod
 | Aircraft Log Database | Original restoration | [tape-database](https://github.com/bondandpollard/tape-database) | [Open](https://bondandpollard.github.io/tape-database/web/) |
 
 The four restoration repositories retain the original recovered BASIC source alongside the modern implementation. Asteroid Storm and Star Fighter are separate modern games inspired by the original programs. All six repositories contain documentation and automated regression tests. Their browser applications run without the original hardware or an emulator.
+
+### Retro Arcade
+
+[Retro Arcade](https://bondandpollard.github.io/games-web/) brings together restored and enhanced games, Acorn Electron tributes, educational demonstrations, creative tools and new games, including Onion Salon. The [games-web repository](https://github.com/bondandpollard/games-web) contains the arcade menu and its self-contained browser implementations; separately hosted games are linked rather than duplicated. Retro Arcade is also accessible from the [Bond & Pollard Applications page](https://www.bondpollard.co.uk/applications.php).
 
 The restoration project preserves the chain of provenance from the original cassette recording, through digitisation and emulation, to recovered source code and a modern implementation.
