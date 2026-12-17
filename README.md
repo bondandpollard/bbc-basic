@@ -69,9 +69,9 @@ In December 2026, I converted several of my original BBC BASIC programs into mod
 | Application | Type | Source repository | Run in browser |
 | --- | --- | --- | --- |
 | Asteroid | Original restoration | [asteroid](https://github.com/bondandpollard/asteroid) | [Play](https://bondandpollard.github.io/asteroid/web/) |
-| Asteroid Storm | Enhanced game | [asteroid-storm](https://github.com/bondandpollard/asteroid-storm) | [Play](https://bondandpollard.github.io/asteroid-storm/web/) |
+| Asteroid Storm | Enhanced game | [asteroid-storm](https://github.com/bondandpollard/games-web/tree/main/games/asteroid-storm) | [Play](https://bondandpollard.github.io/games-web/games/asteroid-storm/) |
 | Star Wars | Original restoration | [star-wars](https://github.com/bondandpollard/star-wars) | [Play](https://bondandpollard.github.io/star-wars/web/) |
-| Star Fighter | New game | [star-fighter](https://github.com/bondandpollard/star-fighter) | [Play](https://bondandpollard.github.io/star-fighter/web/) |
+| Star Fighter | New game | [star-fighter](https://github.com/bondandpollard/games-web/tree/main/games/star-fighter) | [Play](https://bondandpollard.github.io/games-web/games/star-fighter/) |
 | Aircraft Identifier | Original restoration | [aircraft-identifier](https://github.com/bondandpollard/aircraft-identifier) | [Open](https://bondandpollard.github.io/aircraft-identifier/web/) |
 | Aircraft Log Database | Original restoration | [tape-database](https://github.com/bondandpollard/tape-database) | [Open](https://bondandpollard.github.io/tape-database/web/) |
 
