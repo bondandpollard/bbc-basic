@@ -360,7 +360,7 @@ acorn-electron/
     └── intro-planets/
 ```
 
-The recovered third-party binaries and graphics are for private preservation and analysis. No redistribution permission is inferred. The public [games-web](https://github.com/bondandpollard/games-web) project uses independently authored browser implementations, such as Retro Island, rather than redistributing these original Acorn assets. The PLANETS recovery provides a reference for the planned Retro Space Odyssey demonstration.
+The recovered third-party binaries and graphics are for private preservation and analysis. No redistribution permission is inferred. The public [games-web](https://github.com/bondandpollard/games-web) project uses independently authored browser implementations, such as [Island](https://bondandpollard.github.io/games-web/games/island/), rather than redistributing these original Acorn assets. The PLANETS recovery provides a reference for the [Space Odyssey](https://bondandpollard.github.io/games-web/games/space-odyssey/) demonstration, now available in Retro Arcade.
 
 ## Software archives
 
@@ -387,16 +387,17 @@ The existing WAV–UEF–BASIC method remains useful for preserving software as 
 
 In December 2026, I converted several of my original BBC BASIC programs into modern browser applications using HTML, CSS and JavaScript. This work also inspired the development of new and enhanced games.
 
-| Application | Type | Source repository | Run in browser |
+| Application | Type | Source repository / directory | Run in browser |
 | --- | --- | --- | --- |
 | Asteroid | Original restoration | [asteroid](https://github.com/bondandpollard/asteroid) | [Play](https://bondandpollard.github.io/asteroid/web/) |
-| Asteroid Storm | Enhanced game | [asteroid-storm](https://github.com/bondandpollard/games-web/tree/main/games/asteroid-storm) | [Play](https://bondandpollard.github.io/games-web/games/asteroid-storm/) |
+| Asteroid Storm | Enhanced game | [games-web / asteroid-storm](https://github.com/bondandpollard/games-web/tree/main/games/asteroid-storm) | [Play](https://bondandpollard.github.io/games-web/games/asteroid-storm/) |
 | Star Wars | Original restoration | [star-wars](https://github.com/bondandpollard/star-wars) | [Play](https://bondandpollard.github.io/star-wars/web/) |
-| Star Fighter | New game | [star-fighter](https://github.com/bondandpollard/games-web/tree/main/games/star-fighter) | [Play](https://bondandpollard.github.io/games-web/games/star-fighter/) |
+| Star Fighter | New game | [games-web / star-fighter](https://github.com/bondandpollard/games-web/tree/main/games/star-fighter) | [Play](https://bondandpollard.github.io/games-web/games/star-fighter/) |
 | Aircraft Identifier | Original restoration | [aircraft-identifier](https://github.com/bondandpollard/aircraft-identifier) | [Open](https://bondandpollard.github.io/aircraft-identifier/web/) |
 | Aircraft Log Database | Original restoration | [tape-database](https://github.com/bondandpollard/tape-database) | [Open](https://bondandpollard.github.io/tape-database/web/) |
+| Onion Salon | Browser application | [games-web / onion-salon](https://github.com/bondandpollard/games-web/tree/main/games/onion-salon) | [Open](https://bondandpollard.github.io/games-web/games/onion-salon/) |
 
-The four restoration repositories retain the original recovered BASIC source alongside the modern implementation. Asteroid Storm and Star Fighter are separate modern games inspired by the original programs. All six repositories contain documentation and automated regression tests. Their browser applications run without the original hardware or an emulator.
+The four restoration repositories retain the original recovered BASIC source alongside the modern implementation. Asteroid Storm and Star Fighter are modern games inspired by the original programs and are now maintained within `games-web`, alongside Onion Salon and other applications. The four restoration repositories and `games-web` contain documentation and automated regression tests. These browser applications run without the original hardware or an emulator.
 
 ### Retro Arcade
 
